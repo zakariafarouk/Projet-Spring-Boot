@@ -30,46 +30,51 @@ public class EleveService {
     @Autowired
     private DossierAdministratifRepository dossierRepository;
 
-    // ➕ Ajouter un élève + créer automatiquement son dossier administratif
     @Transactional
     public Eleve save(Eleve eleve, Long filiereId) {
+       
         Filiere filiere = filiereRepository.findById(filiereId)
                 .orElseThrow(() -> new RuntimeException("Filière introuvable"));
 
         eleve.setFiliere(filiere);
 
-        // Sauvegarde de l'élève
         Eleve saved = eleveRepository.save(eleve);
 
-        // Création du dossier administratif
-        DossierAdministratif dossier = new DossierAdministratif();
-        dossier.setEleve(saved);
-        dossier.setDateCreation(LocalDate.now());
+        if (saved.getDossierAdministratif() == null) {
+            DossierAdministratif dossier = new DossierAdministratif();
+            dossier.setEleve(saved);
+            dossier.setDateCreation(LocalDate.now());
 
-        String numero = filiere.getCode() + "-" + LocalDate.now().getYear() + "-" + saved.getId();
-        dossier.setNumeroInscription(numero);
-        dossierRepository.save(dossier);
+            String numero = filiere.getCode() + "-" + LocalDate.now().getYear() + "-" + saved.getId();
+            dossier.setNumeroInscription(numero);
 
-        saved.setDossierAdministratif(dossier);
+            dossierRepository.save(dossier);
+            saved.setDossierAdministratif(dossier);
+        }
+
         return saved;
     }
 
-    // 📋 Lister tous les élèves
+    @Transactional
+    public Eleve save(Eleve eleve) {
+        if (eleve.getFiliere() == null) {
+            throw new RuntimeException("La filière de l'élève doit être définie");
+        }
+        return save(eleve, eleve.getFiliere().getId());
+    }
+
     public List<Eleve> findAll() {
         return eleveRepository.findAll();
     }
 
-    // 🔍 Trouver un élève par ID
     public Eleve findById(Long id) {
         return eleveRepository.findById(id).orElse(null);
     }
 
-    // ❌ Supprimer un élève
     public void delete(Long id) {
         eleveRepository.deleteById(id);
     }
 
-    // 📚 Inscrire un élève à plusieurs cours
     @Transactional
     public void inscrireAuxCours(Long eleveId, List<Long> coursIds) {
         Eleve eleve = eleveRepository.findById(eleveId)

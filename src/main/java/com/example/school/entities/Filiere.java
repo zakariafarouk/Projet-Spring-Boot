@@ -19,7 +19,6 @@ public class Filiere {
     @OneToMany(mappedBy = "filiere")
     private List<Cours> cours;
 
-    // Getters et Setters
     public Long getId() {
         return id;
     }

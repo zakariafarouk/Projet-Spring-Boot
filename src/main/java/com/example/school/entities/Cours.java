@@ -20,7 +20,6 @@ public class Cours {
     @ManyToMany(mappedBy = "cours")
     private List<Eleve> eleves;
 
-    // Getters et Setters
     public Long getId() {
         return id;
     }

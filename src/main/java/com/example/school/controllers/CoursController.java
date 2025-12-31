@@ -23,14 +23,12 @@ public class CoursController {
     @Autowired
     private FiliereService filiereService;
 
-    // Liste des cours
     @GetMapping
     public String list(Model model) {
         model.addAttribute("cours", coursService.findAll());
         return "cours/list";
     }
 
-    // Formulaire ajout
     @GetMapping("/add")
     public String add(Model model) {
         model.addAttribute("cours", new Cours());
@@ -38,14 +36,12 @@ public class CoursController {
         return "cours/form";
     }
 
-    // Sauvegarde
     @PostMapping("/save")
     public String save(Cours cours, @RequestParam Long filiereId) {
         coursService.save(cours, filiereId);
         return "redirect:/cours";
     }
 
-    // Suppression
     @GetMapping("/delete/{id}")
     public String delete(@PathVariable Long id) {
         coursService.delete(id);

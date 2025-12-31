@@ -13,22 +13,18 @@ public class FiliereService {
     @Autowired
     private FiliereRepository filiereRepository;
 
-    // Sauvegarder une filière
     public Filiere save(Filiere filiere) {
         return filiereRepository.save(filiere);
     }
 
-    // Lister toutes les filières
     public List<Filiere> findAll() {
         return filiereRepository.findAll();
     }
 
-    // Trouver une filière par ID
     public Filiere findById(Long id) {
         return filiereRepository.findById(id).orElse(null);
     }
 
-    // Supprimer une filière
     public void delete(Long id) {
         filiereRepository.deleteById(id);
     }

@@ -17,7 +17,6 @@ public class DossierAdministratif {
     @JoinColumn(name = "eleve_id")
     private Eleve eleve;
 
-    // Getters et Setters
     public Long getId() {
         return id;
     }

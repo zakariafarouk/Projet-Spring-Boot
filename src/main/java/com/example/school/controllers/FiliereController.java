@@ -18,28 +18,24 @@ public class FiliereController {
     @Autowired
     private FiliereService filiereService;
 
-    // Liste des filières
     @GetMapping
     public String list(Model model) {
         model.addAttribute("filieres", filiereService.findAll());
         return "filieres/list";
     }
 
-    // Formulaire ajout
     @GetMapping("/add")
     public String add(Model model) {
         model.addAttribute("filiere", new Filiere());
         return "filieres/form";
     }
 
-    // Sauvegarde
     @PostMapping("/save")
     public String save(Filiere filiere) {
         filiereService.save(filiere);
         return "redirect:/filieres";
     }
 
-    // Détails (élèves + cours)
     @GetMapping("/details/{id}")
     public String details(@PathVariable Long id, Model model) {
         Filiere filiere = filiereService.findById(id);
@@ -49,7 +45,6 @@ public class FiliereController {
         return "filieres/details";
     }
 
-    // Suppression
     @GetMapping("/delete/{id}")
     public String delete(@PathVariable Long id) {
         filiereService.delete(id);
