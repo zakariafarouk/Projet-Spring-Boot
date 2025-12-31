@@ -1,0 +1,17 @@
+C:\Projet Spring Boot\src\main\java\com\example\school\entities\Filiere.java
+C:\Projet Spring Boot\src\main\java\com\example\school\repositories\CoursRepository.java
+C:\Projet Spring Boot\src\main\java\com\example\school\entities\Cours.java
+C:\Projet Spring Boot\src\main\java\com\example\school\controllers\HomeController.java
+C:\Projet Spring Boot\src\main\java\com\example\school\repositories\FiliereRepository.java
+C:\Projet Spring Boot\src\main\java\com\example\school\controllers\EleveController.java
+C:\Projet Spring Boot\src\main\java\com\example\school\repositories\DossierAdministratifRepository.java
+C:\Projet Spring Boot\src\main\java\com\example\school\services\DossierAdministratifService.java
+C:\Projet Spring Boot\src\main\java\com\example\school\services\CoursService.java
+C:\Projet Spring Boot\src\main\java\com\example\school\services\FiliereService.java
+C:\Projet Spring Boot\src\main\java\com\example\school\entities\DossierAdministratif.java
+C:\Projet Spring Boot\src\main\java\com\example\school\repositories\EleveRepository.java
+C:\Projet Spring Boot\src\main\java\com\example\school\controllers\FiliereController.java
+C:\Projet Spring Boot\src\main\java\com\example\school\controllers\CoursController.java
+C:\Projet Spring Boot\src\main\java\com\example\school\services\EleveService.java
+C:\Projet Spring Boot\src\main\java\com\example\school\SchoolApplication.java
+C:\Projet Spring Boot\src\main\java\com\example\school\entities\Eleve.java

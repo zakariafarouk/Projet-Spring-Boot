@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter / Modifier une filière</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+
+<body>
+    <div class="container mt-4">
+        <h1 th:text="${filiere.id} != null ? 'Modifier une filière' : 'Ajouter une filière'"></h1>
+        <form th:action="@{/filieres/save}" th:object="${filiere}" method="post">
+            <div class="mb-3">
+                <label for="code" class="form-label">Code</label>
+                <input type="text" th:field="*{code}" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="nom" class="form-label">Nom</label>
+                <input type="text" th:field="*{nom}" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-success">Enregistrer</button>
+            <a th:href="@{/filieres}" class="btn btn-secondary">Annuler</a>
+        </form>
+    </div>
+</body>
+
+</html>

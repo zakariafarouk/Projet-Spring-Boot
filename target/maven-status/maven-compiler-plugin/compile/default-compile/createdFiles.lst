@@ -1,0 +1,17 @@
+com\example\school\SchoolApplication.class
+com\example\school\entities\DossierAdministratif.class
+com\example\school\controllers\FiliereController.class
+com\example\school\repositories\EleveRepository.class
+com\example\school\services\EleveService.class
+com\example\school\entities\Filiere.class
+com\example\school\services\FiliereService.class
+com\example\school\entities\Cours.class
+com\example\school\repositories\DossierAdministratifRepository.class
+com\example\school\repositories\FiliereRepository.class
+com\example\school\controllers\CoursController.class
+com\example\school\controllers\HomeController.class
+com\example\school\services\DossierAdministratifService.class
+com\example\school\repositories\CoursRepository.class
+com\example\school\entities\Eleve.class
+com\example\school\controllers\EleveController.class
+com\example\school\services\CoursService.class

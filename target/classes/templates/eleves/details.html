@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Détails de l'élève</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+
+<body>
+    <div class="container mt-4">
+        <h1>Détails de l'élève</h1>
+        <p><strong>Nom:</strong> <span th:text="${eleve.nom}"></span></p>
+        <p><strong>Prénom:</strong> <span th:text="${eleve.prenom}"></span></p>
+        <p><strong>Filière:</strong> <span th:text="${eleve.filiere.nom}"></span></p>
+
+        <h3>Dossier Administratif</h3>
+        <p><strong>Numéro d'inscription:</strong> <span
+                th:text="${eleve.dossierAdministratif.numeroInscription}"></span></p>
+        <p><strong>Date de création:</strong> <span th:text="${eleve.dossierAdministratif.dateCreation}"></span></p>
+
+        <h3>Cours suivis</h3>
+        <ul>
+            <li th:each="cours : ${eleve.cours}" th:text="${cours.intitule}"></li>
+        </ul>
+
+        <a th:href="@{/eleves}" class="btn btn-secondary">Retour</a>
+    </div>
+</body>
+
+</html>

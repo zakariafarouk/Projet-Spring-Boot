@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter / Modifier un élève</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+
+<body>
+    <div class="container mt-4">
+        <h1 th:text="${eleve.id} != null ? 'Modifier un élève' : 'Ajouter un élève'"></h1>
+        <form th:action="@{/eleves/save}" th:object="${eleve}" method="post">
+            <div class="mb-3">
+                <label for="nom" class="form-label">Nom</label>
+                <input type="text" th:field="*{nom}" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="prenom" class="form-label">Prénom</label>
+                <input type="text" th:field="*{prenom}" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="filiere" class="form-label">Filière</label>
+                <select name="filiereId" class="form-select" required>
+                    <option value="">-- Choisir une filière --</option>
+                    <option th:each="filiere : ${filieres}" th:value="${filiere.id}" th:text="${filiere.nom}"></option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-success">Enregistrer</button>
+            <a th:href="@{/eleves}" class="btn btn-secondary">Annuler</a>
+        </form>
+    </div>
+</body>
+
+</html>

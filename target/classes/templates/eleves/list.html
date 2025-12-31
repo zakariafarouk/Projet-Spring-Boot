@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des élèves</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+
+<body>
+    <div class="container mt-4">
+        <h1>Liste des Élèves</h1>
+        <a th:href="@{/eleves/add}" class="btn btn-primary mb-3">Ajouter un élève</a>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Filière</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="eleve : ${eleves}">
+                    <td th:text="${eleve.id}"></td>
+                    <td th:text="${eleve.nom}"></td>
+                    <td th:text="${eleve.prenom}"></td>
+                    <td th:text="${eleve.filiere.nom}"></td>
+                    <td>
+                        <a th:href="@{'/eleves/details/' + ${eleve.id}}" class="btn btn-info btn-sm">Détails</a>
+                        <a th:href="@{'/eleves/delete/' + ${eleve.id}}" class="btn btn-danger btn-sm"
+                            onclick="return confirm('Voulez-vous vraiment supprimer cet élève ?');">Supprimer</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+
+</html>

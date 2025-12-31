@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Détails de la filière</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+
+<body>
+    <div class="container mt-4">
+        <h1>Détails de la filière</h1>
+        <p><strong>Code:</strong> <span th:text="${filiere.code}"></span></p>
+        <p><strong>Nom:</strong> <span th:text="${filiere.nom}"></span></p>
+
+        <h3>Élèves</h3>
+        <ul>
+            <li th:each="eleve : ${eleves}" th:text="${eleve.nom} + ' ' + ${eleve.prenom}"></li>
+        </ul>
+
+        <h3>Cours</h3>
+        <ul>
+            <li th:each="cours : ${cours}" th:text="${cours.intitule}"></li>
+        </ul>
+
+        <a th:href="@{/filieres}" class="btn btn-secondary">Retour</a>
+    </div>
+</body>
+
+</html>
